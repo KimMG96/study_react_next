@@ -1,69 +1,43 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { lessonTracks } from "@/data/lessons";
 
 export default function Home() {
+  const lessonCount = lessonTracks.reduce((total, track) => total + track.lessons.length, 0);
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="home-page">
+      <section className="hero">
+        <p className="eyebrow">React + Next.js Study Catalog</p>
+        <h1>기능 하나를<br /><span>페이지 하나로</span> 배웁니다.</h1>
+        <p className="hero-copy">
+          기존 React 블로그에서 배운 내용을 복습하고, 같은 React 지식을 Next.js App Router의
+          서버 렌더링과 파일 기반 라우팅으로 확장합니다.
+        </p>
+        <div className="hero-stats">
+          <div><strong>{lessonCount}</strong><span>독립 학습 페이지</span></div>
+          <div><strong>2</strong><span>React · Next.js 트랙</span></div>
+          <div><strong>JS</strong><span>JavaScript 기반</span></div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+      <section className="catalog">
+        {lessonTracks.map((track) => (
+          <div className="track" key={track.id}>
+            <div className="track-heading">
+              <div><p className="eyebrow">{track.id}</p><h2>{track.label}</h2></div>
+              <p>{track.description}</p>
+            </div>
+            <div className="lesson-grid">
+              {track.lessons.map((lesson) => (
+                <Link className="lesson-card" href={`/learn/${track.id}/${lesson.slug}`} key={lesson.slug}>
+                  <span className="card-number">{lesson.number}</span>
+                  <h3>{lesson.title}</h3>
+                  <p>{lesson.summary}</p>
+                  <span className="card-link">예제 열기 →</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    </main>
   );
 }
